@@ -51,7 +51,7 @@ You're going to need devkitA64 and the following devkitPro packages:
 Set `DEVKITPRO` in your environment and run `make`; it produces `abc_nx.nro`.
 
 For the Switch 2 (`abc_nx2.nro`), build with `make SWITCH2=1`. It needs the ounce-devkit's libounce
-and libkaihen, and the Switch 2 Mesa SDK (`mesa-26.2.7-switch2-horizon-sdk`) in
+and libkaihen, and the Switch 2 Mesa SDK (`mesa-26.3.1-switch2-horizon-sdk`) in
 `portlibs/switch2` or given with `SWITCH2_MESA=<path>`.
 
 ### config.txt
