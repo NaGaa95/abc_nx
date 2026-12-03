@@ -16,6 +16,7 @@
 
 #include "util.h"
 #include "config.h"
+#include "nx2_platform.h"
 
 #ifdef DEBUG_LOG
 
@@ -78,7 +79,11 @@ void cpu_boost(int on) {
   on = on ? 1 : 0;
   mutexLock(&g_boost_lock);
   if (g_boost_on != on) {
+#ifdef __SWITCH2__
+    nx2SetCpuBoost(on);
+#else
     appletSetCpuBoostMode(on ? ApmCpuBoostMode_FastLoad : ApmCpuBoostMode_Normal);
+#endif
     g_boost_on = on;
     debugPrintf("cpu_boost: %s\n", on ? "FastLoad" : "Normal");
   }
